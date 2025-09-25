@@ -1,5 +1,4 @@
 import { Redis } from "@upstash/redis";
-import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import "dotenv/config";
 
@@ -8,8 +7,8 @@ const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
 });
 
-const STREAM_KEY = "patient_events";
-const DLQ_KEY = "patient_events:dlq";
+const STREAM_KEY = process.env.STREAM_KEY!;
+const DLQ_KEY = process.env.DLQ_KEY!;
 
 const prisma = new PrismaClient({
   datasources: { db: { url: process.env.DATABASE_URL_DIRECT } },
